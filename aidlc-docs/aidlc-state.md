@@ -4,7 +4,7 @@
 - **Project Name**: Flappy Kiro
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-10T11:23:44Z
-- **Current Stage**: CONSTRUCTION - Code Generation Parte 1 (plano)
+- **Current Stage**: CONSTRUCTION - Build and Test concluído, aguardando aprovação
 
 ## Workspace State
 - **Existing Code**: No
@@ -20,7 +20,7 @@
 - `tech-env.md` é referência obrigatória na Construction (stack, estrutura, "Do NOT Use", padrões de código).
 
 ## Environment Notes
-- Node.js instalado: v22.23.4. O tech-env.md exige Node 24 LTS ou mais recente. Divergência aceita pelo usuário (Q8 = A). Registrar no Build and Test.
+- Node.js instalado: v22.23.4. O tech-env.md exige Node 24 LTS ou mais recente. Divergência aceita pelo usuário (Q8 = A). Registrar no Build and Test. O npm não está instalado neste ambiente (shell só com o Node do Kiro CLI): scripts verificados via node --test e node scripts/serve.mjs.
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
@@ -50,17 +50,22 @@
 - [ ] NFR Requirements - SKIP
 - [ ] NFR Design - SKIP
 - [ ] Infrastructure Design - SKIP
-- [ ] Code Generation - EXECUTE
-- [ ] Build and Test - EXECUTE
+- [x] Code Generation - EXECUTE (14/14 passos; aprovado em 2026-12-10T14:05:07Z)
+- [x] Build and Test (documentos gerados; aguardando aprovação do usuário) - EXECUTE
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Code Generation, Parte 1: plano criado, aguardando aprovação (aidlc-docs/construction/plans/flappy-kiro-code-generation-plan.md)
-- **Next Stage**: Code Generation (Parte 2: geração dos 14 passos)
-- **Status**: Aguardando aprovação do plano de Code Generation
+- **Current Stage**: Build and Test concluído, aguardando aprovação
+- **Next Stage**: Operations (placeholder)
+- **Status**: Aguardando aprovação do Build and Test
+
+
+
+
+
 
 
 

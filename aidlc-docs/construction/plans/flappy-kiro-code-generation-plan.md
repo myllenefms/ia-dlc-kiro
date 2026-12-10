@@ -1,4 +1,4 @@
-# Code Generation Plan: flappy-kiro
+﻿# Code Generation Plan: flappy-kiro
 
 Este plano é a única fonte de verdade da geração de código. Cada passo será marcado `[x]` assim que for concluído.
 
@@ -63,44 +63,44 @@ Documentação da geração: `aidlc-docs/construction/flappy-kiro/code/` (resumo
 
 ### Bloco A: estrutura do projeto
 
-- [ ] **Passo 1: Configuração do projeto**
+- [x] **Passo 1: Configuração do projeto**
   - Criar `package.json` exatamente como no `tech-env.md` (`type: "module"`, scripts `start` e `test`, sem dependências).
   - Confirmar que `.gitignore` existente não ignora nenhum arquivo do jogo (nada a alterar, se estiver correto).
   - Requisitos: FR-23, FR-25, NFR-06.
 
-- [ ] **Passo 2: Servidor local e seus testes**
+- [x] **Passo 2: Servidor local e seus testes**
   - Criar `scripts/serve.mjs` com o código do `tech-env.md` (loopback `127.0.0.1`, só `GET`, pastas ocultas bloqueadas, tipos permitidos).
   - Criar `tests/serve.test.js` com os 2 testes do `tech-env.md`.
   - Requisitos: FR-23, FR-24, NFR-10.
 
 ### Bloco B: lógica do jogo (`src/game/`) com testes
 
-- [ ] **Passo 3: Configuração (`src/game/config.js`)**
+- [x] **Passo 3: Configuração (`src/game/config.js`)**
   - Exportar as constantes da seção 1 de `domain-entities.md`: tamanhos, posição de Ghosty, `HITBOX_SCALE`, `GAP_SIZE`, `MIN_MARGIN`, `WALL_WIDTH`, `WALL_SPACING`, `FIRST_WALL_X`, velocidades, `MAX_DT`, `RESTART_LOCK`, `MAX_STORED_SCORE` e as duas chaves do `localStorage`.
   - Exportar também `WALL_CONFIG` (`{ gapSize, minMargin, playfieldHeight, width }`) para `createWallPair`.
   - Requisitos: FR-02, FR-11, FR-20.
 
-- [ ] **Passo 4: Física e testes (`src/game/physics.js`, `tests/physics.test.js`)**
+- [x] **Passo 4: Física e testes (`src/game/physics.js`, `tests/physics.test.js`)**
   - `physics.js`: `GRAVITY`, `FLAP_VELOCITY`, `MAX_FALL_SPEED`, `stepGhost`, `intersects`, `createWallPair`, conforme o `tech-env.md`.
   - `physics.test.js`: os 6 testes do `tech-env.md` mais um teste de que o mesmo `rng` gera a mesma altura (BR-02) e um de que `createWallPair` não usa nada além do `rng` recebido.
   - Regras: BR-02, BR-03, BR-05, BR-10, BR-11.
 
-- [ ] **Passo 5: Paredes e testes (`src/game/walls.js`, `tests/walls.test.js`)**
+- [x] **Passo 5: Paredes e testes (`src/game/walls.js`, `tests/walls.test.js`)**
   - Funções: `scrollWalls(walls, dx)`, `spawnWalls(walls, rng)`, `removeOffscreen(walls)`, `wallRects(wall)`, `markScored(walls, hitboxLeft)` (devolve `{ walls, gained }`).
   - Testes: espaçamento exato de 260 px na geração, nascimento só quando a última parede chega a `x <= 540`, remoção quando `x + width < 0`, retângulos de colisão corretos, pontuação uma única vez por par, imutabilidade da entrada.
   - Regras: BR-04, BR-12, BR-13.
 
-- [ ] **Passo 6: Dificuldade e testes (`src/game/difficulty.js`, `tests/difficulty.test.js`)**
+- [x] **Passo 6: Dificuldade e testes (`src/game/difficulty.js`, `tests/difficulty.test.js`)**
   - `scrollSpeed(score)` conforme a seção 5 de `business-logic-model.md`.
   - Testes nas fronteiras (0, 4, 5, 9, 10, 39, 40, 1000) e entradas inválidas (negativo, `NaN`, `undefined`).
   - Regras: BR-15, BR-16.
 
-- [ ] **Passo 7: Validação de dados externos e testes (`src/game/settings.js`, `tests/settings.test.js`)**
+- [x] **Passo 7: Validação de dados externos e testes (`src/game/settings.js`, `tests/settings.test.js`)**
   - `parseHighScore(texto)` e `parseSoundSetting(texto)` conforme BR-27 e BR-28.
   - Testes em tabela: `'0'`, `'12'`, `'999999'`, `'1000000'`, `''`, `null`, `undefined`, `'-5'`, `'3.5'`, `'1e3'`, `'0x10'`, `' 7'`, `'abc'`, e para o som `'0'`, `'1'`, `null`, `'x'`.
   - Regras: BR-27, BR-28. Requisito: FR-14, FR-19.
 
-- [ ] **Passo 8: Máquina de estados e testes (`src/game/game.js`, `tests/game.test.js`)**
+- [x] **Passo 8: Máquina de estados e testes (`src/game/game.js`, `tests/game.test.js`)**
   - Funções: `ghostHitbox`, `createInitialState`, `startGame`, `update`, conforme `business-logic-model.md` (fases `ready`, `playing`, `dying`, `gameover`; eventos `'flap'` e `'gameOver'`).
   - Testes: um para cada regra mapeada para `game.test.js` na seção 9 de `business-rules.md` (BR-01, BR-04 a BR-08, BR-10, BR-11, BR-14, BR-17 a BR-22, BR-24, BR-25), incluindo:
     - `dt` grande limitado, `dt` zero, negativo e `NaN`;
@@ -112,35 +112,35 @@ Documentação da geração: `aidlc-docs/construction/flappy-kiro/code/` (resumo
     - verificação de que nenhum arquivo de `src/game/` contém `Math.random` e nenhum importa `render`, `audio` ou DOM.
   - Requisitos: FR-01 a FR-11, FR-15, NFR-03, NFR-04.
 
-- [ ] **Passo 9: Verificação intermediária da lógica**
+- [x] **Passo 9: Verificação intermediária da lógica**
   - Rodar `npm test` e `node --test --experimental-test-coverage` como checagem rápida durante a geração. Corrigir falhas e cobertura abaixo de 80% em `src/game/`. A execução formal e o relatório ficam no Build and Test.
   - Requisitos: NFR-04, NFR-05.
 
 ### Bloco C: interface (`index.html`, `src/render/`, `src/audio.js`, `src/main.js`)
 
-- [ ] **Passo 10: Áudio (`src/audio.js`)**
+- [x] **Passo 10: Áudio (`src/audio.js`)**
   - `createAudio({ jumpUrl, gameOverUrl })` com `unlock`, `play`, `setEnabled`, conforme `frontend-components.md` (seção 5). Falhas de reprodução são capturadas e ignoradas.
   - Requisitos: FR-17, FR-18, FR-19.
 
-- [ ] **Passo 11: Renderização (`src/render/`)**
+- [x] **Passo 11: Renderização (`src/render/`)**
   - `background.js` (fundo e nuvens), `walls.js` (corpo e tampa), `ghost.js` (sprite com fallback), `hud.js` (barra de placar e telas de início e game over) e `renderer.js` (`createRenderer(ctx, { ghostImage })` com `render(state, view)`).
   - Textos exatos da seção 8 de `business-rules.md`. Fontes do sistema, sem recursos externos.
   - Requisitos: FR-08, FR-09, FR-13, FR-20, FR-21, FR-22.
 
-- [ ] **Passo 12: Bootstrap (`src/main.js`) e página (`index.html`)**
+- [x] **Passo 12: Bootstrap (`src/main.js`) e página (`index.html`)**
   - `index.html`: `lang="pt-BR"`, `<canvas id="game" data-testid="game-canvas" width="800" height="650">`, estilo interno, `<script type="module" src="src/main.js">`.
   - `main.js`: leitura e gravação do `localStorage` com `try/catch`, teclado (ESPAÇO sem repetição e com `preventDefault`, M), game loop com `requestAnimationFrame`, tratamento dos eventos `'flap'` e `'gameOver'`, `visibilitychange`, mensagem de erro se o canvas ou o contexto 2D faltar.
   - Requisitos: FR-10, FR-14, FR-15, FR-16, FR-18, FR-19, NFR-01, NFR-02, NFR-12.
 
 ### Bloco D: verificação e documentação
 
-- [ ] **Passo 13: Verificação de conformidade com o `tech-env.md`**
+- [x] **Passo 13: Verificação de conformidade com o `tech-env.md`**
   - Checar por busca nos arquivos: nenhum `Math.random` em `src/game/`; nenhum `setInterval`; nenhum `http://` ou `https://` externo nos arquivos de código e na página; nenhuma dependência no `package.json`; servidor com `127.0.0.1`.
   - Subir `npm start` em segundo plano, pedir `index.html`, `src/main.js`, `assets/ghosty.png`, `assets/jump.wav`, `assets/game_over.wav` e conferir `200`. Pedir `/.git/config` e `/README.md` e conferir `404`. Encerrar o servidor.
   - Verificar a sintaxe dos módulos de interface (`node --check` em cada arquivo) já que eles não têm testes automatizados.
   - Requisitos: NFR-06, NFR-07, NFR-08, FR-24.
 
-- [ ] **Passo 14: Documentação**
+- [x] **Passo 14: Documentação**
   - Atualizar `README.md` com: o que é o jogo, controles (ESPAÇO e M), `npm start`, `npm test`, comando de cobertura, estrutura de pastas e a nota sobre Node 24+ versus 22.
   - Criar `aidlc-docs/construction/flappy-kiro/code/code-summary.md` com a lista de arquivos criados, a rastreabilidade FR/BR para arquivo e teste, e as decisões tomadas durante a geração.
   - Requisito: NFR-11.

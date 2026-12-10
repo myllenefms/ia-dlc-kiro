@@ -75,6 +75,8 @@ Ordem de desenho a cada quadro:
 4. `drawHud` (barra de placar, 600 a 650 px).
 5. `drawOverlay` conforme `state.phase` (`ready` e `gameover`).
 
+Exceção (ajuste feito no Build and Test): na fase `ready`, Ghosty é desenhado depois do painel (passo 3 passa para depois do passo 5), porque o painel da tela inicial cobre a posição dele.
+
 Estado só visual, mantido dentro do renderer: deslocamento das nuvens. As nuvens andam devagar (cerca de 20 px/s) enquanto a fase for `playing` e ficam paradas nas demais.
 
 ### `background.js`

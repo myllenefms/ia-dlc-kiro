@@ -1,4 +1,4 @@
-# AI-DLC Audit Log
+﻿# AI-DLC Audit Log
 
 ---
 
@@ -133,5 +133,71 @@
 **Timestamp**: 2026-12-10T13:56:00Z
 **AI Prompt**: "Aprova o plano de Code Generation (14 passos)? Request Changes ou Approve & Continue para a geração." Referência: aidlc-docs/construction/plans/flappy-kiro-code-generation-plan.md
 **Context**: CONSTRUCTION - Code Generation, Part 1, Step 6-7. Aguardando resposta.
+
+---
+
+## Code Generation - Plan Approval
+**Timestamp**: 2026-12-10T14:05:00Z
+**AI Prompt**: "Aprova o plano de Code Generation (14 passos)?"
+**User Response**: "plano de construção aprovado. continue a próxima etapa"
+**Status**: Approved
+**Context**: CONSTRUCTION - Code Generation, Part 1 concluída. Iniciando Part 2 (geração dos 14 passos).
+
+---
+
+## Code Generation - Part 2 Complete
+**Timestamp**: 2026-12-10T15:10:00Z
+**AI Response**: 14 de 14 passos do plano executados e marcados. Criados: package.json, index.html, scripts/serve.mjs, src/main.js, src/audio.js, src/game/{config,physics,walls,difficulty,settings,game}.js, src/render/{renderer,background,walls,ghost,hud}.js, tests/{serve,physics,walls,difficulty,settings,game}.test.js; README.md atualizado; resumo em aidlc-docs/construction/flappy-kiro/code/code-summary.md. Verificações: `node --test` 70/70 passando; cobertura de src/game/ entre 99,28% e 100% por arquivo; node --check sem erros nos módulos de interface; teste de fumaça descartável do desenho e do áudio com canvas falso sem exceções; busca por violações do tech-env.md sem achados; servidor real em 127.0.0.1:8080 com 200 nos arquivos do jogo e 404 em .git, README.md, .kiro, aidlc-docs, travessia de caminho e POST (processo encerrado depois).
+**Limitações registradas**: npm não existe neste ambiente (apenas o Node 22.23.4 embutido no Kiro CLI), então `npm test` e `npm start` não foram executados literalmente; foram usados os comandos equivalentes. Visual, som, recorde após recarregar, tecla M, 60 FPS e 10 partidas sem erro no console não foram verificados (sem navegador); ficam para o roteiro manual do Build and Test.
+**Context**: CONSTRUCTION - Code Generation, Steps 10-14. Extensões desativadas: N/A.
+
+---
+
+## Code Generation - Approval Prompt
+**Timestamp**: 2026-12-10T15:12:00Z
+**AI Prompt**: Opções: Request Changes ou Continue to Next Stage (Build and Test). Aguardando resposta.
+**Context**: CONSTRUCTION - Code Generation, Step 14-15.
+
+---
+
+## Code Generation - Approval
+**Timestamp**: 2026-12-10T14:05:07Z
+**AI Prompt**: "Request Changes ou Continue to Next Stage (Build and Test)"
+**User Response**: "aprovado. continue para build & test"
+**Status**: Approved
+**Context**: CONSTRUCTION - Code Generation concluída. Próxima etapa: Build and Test.
+
+---
+
+
+## Audit Note - Timestamps
+**Timestamp**: 2026-12-10T14:06:00Z
+**Note**: Os horários de várias entradas anteriores deste log (entre Workflow Planning e Code Generation) foram estimados e não vêm do relógio do sistema. Alguns estão adiante do horário real (por exemplo, entradas marcadas 12:xx a 15:xx, quando o relógio marcava 11:xx a 14:05). A ordem das entradas está correta. A partir desta nota, todos os horários vêm de `Get-Date`.
+
+---
+
+## Build and Test Stage
+**Timestamp**: 2026-12-10T14:33:55Z
+**Build Status**: Não se aplica (sem etapa de build, conforme tech-env.md)
+**Test Status**: Pass. node --test: 70/70. Cobertura de src/game/: 99,28% a 100% por arquivo (meta 80%). Suíte no Edge 158 headless: 36/36 após correções.
+**Defeitos encontrados e corrigidos (após a aprovação do código)**: (1) pedido de /favicon.ico com 404 gerava erro de console, corrigido com <link rel="icon" href="data:,"> em index.html; (2) painel da tela inicial cobria Ghosty, corrigido em src/render/renderer.js (Ghosty desenhado depois do painel na fase ready). Nenhuma regra do jogo mudou.
+**Falsas falhas descartadas**: a primeira execução no navegador deu 28/36. Sete falhas vieram do Edge headless reduzindo requestAnimationFrame a ~1 quadro/s em janela sem foco após 13-15 s (confirmado por perfil de CPU com thread 98,6% ociosa, heap estável, som desligado sem efeito, e página de controle sem o jogo com o mesmo comportamento; resolvido mantendo o compositor ativo com Page.startScreencast).
+**Não verificado**: npm test e npm start literais (npm ausente no ambiente); Node 24; som audível; aparência e sensação de jogo; Chrome; 60 FPS em janela visível; troca de aba; roteiro manual de e2e-test-instructions.md ainda por executar pelo usuário.
+**Files Generated**:
+- build-instructions.md
+- unit-test-instructions.md
+- integration-test-instructions.md
+- performance-test-instructions.md
+- e2e-test-instructions.md
+- security-test-instructions.md
+- build-and-test-summary.md
+**Observação**: um script descartável de verificação no navegador ficou em %TEMP%\flappy-e2e\e2e.mjs, fora do repositório. Nenhum processo de teste ficou rodando.
+
+---
+
+## Build and Test - Approval Prompt
+**Timestamp**: 2026-12-10T14:33:55Z
+**AI Prompt**: "Build and test instructions complete. Ready to proceed to Operations stage?" Opções: Request Changes ou Approve & Continue (Operations, placeholder). Aguardando resposta.
+**Context**: CONSTRUCTION - Build and Test, Step 9-10.
 
 ---

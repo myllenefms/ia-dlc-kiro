@@ -1,0 +1,2 @@
+{ "name": "flappy-kiro", "private": true, "type": "module",
+  "scripts": { "start": "node scripts/serve.mjs", "test": "node --test" } }
