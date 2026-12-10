@@ -1,4 +1,4 @@
-# Functional Design Plan: flappy-kiro
+﻿# Functional Design Plan: flappy-kiro
 
 Unidade: `flappy-kiro` (única). Entradas: `requirements.md` (aprovado), `execution-plan.md` (aprovado), `tech-env.md` (referência obrigatória) e `img/example-ui.png`.
 
@@ -8,12 +8,12 @@ O Functional Design cobre só a lógica e o comportamento do jogo, sem detalhes 
 
 - [x] Passo 1: Analisar o contexto da unidade (requisitos, plano de execução, `tech-env.md`, imagem de referência, tamanho do sprite e duração dos sons)
 - [x] Passo 2: Criar este plano com as perguntas de esclarecimento
-- [ ] Passo 3: Coletar e analisar as respostas (checar contradições e ambiguidades)
-- [ ] Passo 4: Gerar `domain-entities.md` (estado do jogo, Ghosty, par de paredes, configuração, recorde e preferência de som)
-- [ ] Passo 5: Gerar `business-logic-model.md` (máquina de estados, passo de simulação por quadro, geração e remoção de paredes, pontuação, velocidade por degraus, fluxo de persistência)
-- [ ] Passo 6: Gerar `business-rules.md` (regras de física, colisão, pontuação, validação do `localStorage`, entrada de teclado, mapa de testes por regra)
-- [ ] Passo 7: Gerar `frontend-components.md` (módulos de `src/render/`, `src/audio.js` e `src/main.js`, telas, barra de placar, fluxo de eventos)
-- [ ] Passo 8: Apresentar o resultado e obter a aprovação do usuário
+- [x] Passo 3: Coletar e analisar as respostas (checar contradições e ambiguidades)
+- [x] Passo 4: Gerar `domain-entities.md` (estado do jogo, Ghosty, par de paredes, configuração, recorde e preferência de som)
+- [x] Passo 5: Gerar `business-logic-model.md` (máquina de estados, passo de simulação por quadro, geração e remoção de paredes, pontuação, velocidade por degraus, fluxo de persistência)
+- [x] Passo 6: Gerar `business-rules.md` (regras de física, colisão, pontuação, validação do `localStorage`, entrada de teclado, mapa de testes por regra)
+- [x] Passo 7: Gerar `frontend-components.md` (módulos de `src/render/`, `src/audio.js` e `src/main.js`, telas, barra de placar, fluxo de eventos)
+- [x] Passo 8: Apresentar o resultado e obter a aprovação do usuário
 
 ## Decisões já tomadas (não precisam de resposta)
 
@@ -43,7 +43,7 @@ C) Cerca de 56 x 68 px (bem visível, mas ocupa mais da abertura de 160 px)
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 2
 Qual o tamanho da caixa de colisão de Ghosty em relação ao sprite desenhado?
@@ -54,7 +54,7 @@ B) Igual ao sprite desenhado
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 3
 Qual o espaçamento entre pares de paredes (distância horizontal entre o início de um par e o do próximo) e a largura de cada parede?
@@ -67,7 +67,7 @@ C) Espaçamento de 320 px e largura de 60 px (jogo mais calmo)
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 4
 Em que posição horizontal Ghosty fica fixo?
@@ -78,7 +78,7 @@ B) Mais à esquerda, a cerca de 25% da largura (200 px), para mostrar mais pared
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 5
 O que o primeiro ESPAÇO faz na tela inicial? Ghosty começa no meio da altura da área de jogo e as primeiras paredes entram pela direita.
@@ -89,7 +89,7 @@ B) Inicia a partida e já gera o primeiro pulo
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 6
 Quais os valores da dificuldade? A velocidade de rolagem aumenta em degraus conforme a pontuação, até um máximo. A abertura continua em 160 px.
@@ -102,7 +102,7 @@ C) Começa em 180 px/s, soma 15 px/s a cada 5 pontos e para em 300 px/s (mais ag
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 7
 Depois do game over, o reinício por ESPAÇO fica bloqueado por um instante? Isso evita reiniciar sem querer quando o jogador estava apertando ESPAÇO no momento da batida. O som de game over dura cerca de 2,25 s e não segura o reinício.
@@ -115,7 +115,7 @@ C) Não, o reinício funciona logo após a batida
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 8
 O que acontece na tela no momento da batida?
@@ -126,7 +126,7 @@ B) As paredes param, e Ghosty cai até o chão antes de a tela de game over apar
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 9
 Quais os textos das telas? Os textos ficam em português, e o placar usa "Pontos | Recorde".
@@ -137,7 +137,7 @@ B) Textos mais curtos. Início: "Flappy Kiro" e "ESPAÇO para começar". Game ov
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 10
 A tela de game over avisa quando o jogador bate o recorde?
@@ -148,4 +148,5 @@ B) Não, só mostra a pontuação e o recorde
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
+

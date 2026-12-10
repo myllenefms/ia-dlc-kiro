@@ -95,3 +95,20 @@
 **Context**: CONSTRUCTION - Functional Design, Steps 1-4 (gate: aguardando respostas). Extensões desativadas: N/A.
 
 ---
+
+## Functional Design - Answers Received
+**Timestamp**: 2026-12-10T12:35:00Z
+**User Input**: "respondi as perguntas sobre o plano de design funcional. pode continuar"
+**User Answers (lidas de flappy-kiro-functional-design-plan.md)**: Q1=A, Q2=A, Q3=B, Q4=B, Q5=A, Q6=B, Q7=B, Q8=B, Q9=A, Q10=A
+**AI Response**: Respostas validadas (10 de 10, letras válidas). Sem contradições. Uma interação a resolver entre Q7 e Q8 (bloqueio de 1 s versus queda de Ghosty): definido que o tempo conta a partir da batida e que a instrução de reinício só aparece quando o reinício é permitido (BR-21). Artefatos gerados em `aidlc-docs/construction/flappy-kiro/functional-design/`: domain-entities.md, business-logic-model.md, business-rules.md, frontend-components.md. Passos 3 a 8 do plano marcados como concluídos.
+**Decisões de design registradas**: dois estados extras de fase (`dying`, `gameover`); eventos `'flap'` e `'gameOver'` devolvidos por `update`; módulos `config.js`, `walls.js`, `difficulty.js`, `settings.js`, `game.js` em `src/game/`; acesso ao `localStorage` dentro de `main.js` para manter a estrutura do tech-env.md; renderização dividida em `renderer.js`, `background.js`, `walls.js`, `ghost.js`, `hud.js`.
+**Context**: CONSTRUCTION - Functional Design, Steps 5-6. Extensões desativadas: N/A.
+
+---
+
+## Functional Design - Approval Prompt
+**Timestamp**: 2026-12-10T12:40:00Z
+**AI Prompt**: Opções: Request Changes ou Continue to Next Stage (Code Generation). Aguardando resposta.
+**Context**: CONSTRUCTION - Functional Design, Step 7-8.
+
+---
