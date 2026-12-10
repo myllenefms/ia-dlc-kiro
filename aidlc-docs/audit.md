@@ -57,3 +57,41 @@
 **Context**: INCEPTION - Requirements Analysis, Step 9
 
 ---
+
+## Requirements Analysis - Approval
+**Timestamp**: 2026-12-10T11:55:00Z
+**User Input**: "requisitos estão aprovados. prossiga para a construção do flappy kiro"
+**AI Response**: Requisitos aprovados. Opção "Add User Stories" não escolhida: User Stories permanece ignorada. Próxima etapa obrigatória: Workflow Planning (a Construction só começa após aprovação do plano).
+**Context**: INCEPTION - Requirements Analysis concluído. Transição para Workflow Planning.
+
+---
+
+## Workflow Planning - Plan Created
+**Timestamp**: 2026-12-10T12:10:00Z
+**AI Response**: Criado `aidlc-docs/inception/plans/execution-plan.md` (diagrama Mermaid validado manualmente: IDs alfanuméricos, sem aspas nem caracteres especiais nos rótulos; alternativa em texto incluída). Decisões: EXECUTE = Functional Design, Code Generation, Build and Test. SKIP = Reverse Engineering, User Stories, Application Design, Units Generation, NFR Requirements, NFR Design, Infrastructure Design. Unidade única `flappy-kiro`. Risco baixo. Extensões desativadas: sem regras de extensão a verificar (N/A). `aidlc-state.md` atualizado.
+**Context**: INCEPTION - Workflow Planning, Steps 1-8
+
+---
+
+## Workflow Planning - Approval Prompt
+**Timestamp**: 2026-12-10T12:11:00Z
+**AI Prompt**: "Ready to proceed with this plan?" Opções: Request Changes, Add Skipped Stages, Approve & Continue (próxima etapa: Functional Design). A Construction não começa antes desta aprovação.
+**Context**: INCEPTION - Workflow Planning, Step 9. Aguardando resposta.
+
+---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-10T12:20:00Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "plano de execução aprovado. pode continuar"
+**Status**: Approved
+**Context**: Workflow plan aprovado: 3 etapas a executar (Functional Design, Code Generation, Build and Test). Próxima etapa: Functional Design (unidade flappy-kiro).
+
+---
+
+## Functional Design - Plan and Questions Created
+**Timestamp**: 2026-12-10T12:25:00Z
+**AI Response**: Plano criado em `aidlc-docs/construction/plans/flappy-kiro-functional-design-plan.md` com 8 passos (2 concluídos) e 10 perguntas (tamanho de Ghosty, caixa de colisão, espaçamento e largura das paredes, posição horizontal, primeiro ESPAÇO, valores de dificuldade, bloqueio de reinício, comportamento na batida, textos, aviso de novo recorde). Sprite ghosty.png: 1290x1567 px. jump.wav: ~0,37 s. game_over.wav: ~2,25 s. Aguardando respostas.
+**Context**: CONSTRUCTION - Functional Design, Steps 1-4 (gate: aguardando respostas). Extensões desativadas: N/A.
+
+---

@@ -1,10 +1,10 @@
-# AI-DLC State Tracking
+﻿# AI-DLC State Tracking
 
 ## Project Information
 - **Project Name**: Flappy Kiro
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-10T11:23:44Z
-- **Current Stage**: INCEPTION - Requirements Analysis (requirements.md gerado, aguardando aprovação)
+- **Current Stage**: CONSTRUCTION - Functional Design (flappy-kiro): aguardando respostas das perguntas
 
 ## Workspace State
 - **Existing Code**: No
@@ -20,7 +20,7 @@
 - `tech-env.md` é referência obrigatória na Construction (stack, estrutura, "Do NOT Use", padrões de código).
 
 ## Environment Notes
-- Node.js instalado: v22.23.4. O tech-env.md exige Node 24 LTS ou mais recente (ver pergunta 8 em requirement-verification-questions.md).
+- Node.js instalado: v22.23.4. O tech-env.md exige Node 24 LTS ou mais recente. Divergência aceita pelo usuário (Q8 = A). Registrar no Build and Test.
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
@@ -29,23 +29,36 @@
 | Resiliency Baseline | No | Requirements Analysis |
 | Property-Based Testing | No | Requirements Analysis |
 
+## Execution Plan Summary
+- **Unidade de trabalho**: única (`flappy-kiro`)
+- **Stages to Execute**: Functional Design, Code Generation, Build and Test
+- **Stages to Skip**: Reverse Engineering (greenfield), User Stories (um tipo de usuário, critérios já nos requisitos), Application Design (componentes definidos no tech-env.md), Units Generation (unidade única), NFR Requirements, NFR Design (NFRs já definidos), Infrastructure Design (sem nuvem)
+- **Plano completo**: `aidlc-docs/inception/plans/execution-plan.md`
+
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection
-- [ ] Reverse Engineering (SKIP - greenfield)
-- [x] Requirements Analysis (requirements.md regerado após mudança da Q1 para B; aguardando aprovação do usuário)
-- [ ] User Stories (a avaliar)
-- [ ] Workflow Planning
-- [ ] Application Design (a avaliar)
-- [ ] Units Generation (a avaliar)
+- [x] Reverse Engineering (SKIP - greenfield)
+- [x] Requirements Analysis (aprovado em 2026-12-10T11:55:00Z)
+- [x] User Stories (SKIP)
+- [x] Workflow Planning (aprovado em 2026-12-10T12:20:00Z)
+- [x] Application Design (SKIP)
+- [x] Units Generation (SKIP)
 
-### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design (per-unit, a avaliar)
-- [ ] NFR Requirements (per-unit, a avaliar)
-- [ ] NFR Design (per-unit, a avaliar)
-- [ ] Infrastructure Design (per-unit, a avaliar)
-- [ ] Code Generation (per-unit)
-- [ ] Build and Test
+### 🟢 CONSTRUCTION PHASE (unidade flappy-kiro)
+- [ ] Functional Design - EXECUTE (em andamento: plano e perguntas criados)
+- [ ] NFR Requirements - SKIP
+- [ ] NFR Design - SKIP
+- [ ] Infrastructure Design - SKIP
+- [ ] Code Generation - EXECUTE
+- [ ] Build and Test - EXECUTE
 
 ### 🟡 OPERATIONS PHASE
-- [ ] Operations (PLACEHOLDER)
+- [ ] Operations - PLACEHOLDER
+
+## Current Status
+- **Lifecycle Phase**: CONSTRUCTION
+- **Current Stage**: Functional Design, aguardando respostas em aidlc-docs/construction/plans/flappy-kiro-functional-design-plan.md
+- **Next Stage**: Gerar artefatos do Functional Design após as respostas
+- **Status**: Aguardando respostas do usuário
+
