@@ -112,3 +112,26 @@
 **Context**: CONSTRUCTION - Functional Design, Step 7-8.
 
 ---
+
+## Functional Design - Approval
+**Timestamp**: 2026-12-10T12:50:00Z
+**AI Prompt**: "Request Changes ou Continue to Next Stage (Code Generation)"
+**User Response**: "desgin funcional aprovado. continue para o proximo passo"
+**Status**: Approved
+**Context**: CONSTRUCTION - Functional Design concluído. Próxima etapa: Code Generation, Parte 1 (plano).
+
+---
+
+## Code Generation - Plan Created (Part 1)
+**Timestamp**: 2026-12-10T13:55:00Z
+**AI Response**: Criado `aidlc-docs/construction/plans/flappy-kiro-code-generation-plan.md` com 14 passos em 4 blocos (estrutura, lógica com testes, interface, verificação e documentação). Código na raiz do workspace, conforme o tech-env.md. Sem histórias de usuário (rastreabilidade por FR/NFR/BR). Extensões desativadas: N/A.
+**Context**: CONSTRUCTION - Code Generation, Part 1, Steps 1-5
+
+---
+
+## Code Generation - Approval Prompt
+**Timestamp**: 2026-12-10T13:56:00Z
+**AI Prompt**: "Aprova o plano de Code Generation (14 passos)? Request Changes ou Approve & Continue para a geração." Referência: aidlc-docs/construction/plans/flappy-kiro-code-generation-plan.md
+**Context**: CONSTRUCTION - Code Generation, Part 1, Step 6-7. Aguardando resposta.
+
+---

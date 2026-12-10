@@ -4,7 +4,7 @@
 - **Project Name**: Flappy Kiro
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-10T11:23:44Z
-- **Current Stage**: CONSTRUCTION - Functional Design (flappy-kiro): artefatos gerados, aguardando aprovação
+- **Current Stage**: CONSTRUCTION - Code Generation Parte 1 (plano)
 
 ## Workspace State
 - **Existing Code**: No
@@ -46,7 +46,7 @@
 - [x] Units Generation (SKIP)
 
 ### 🟢 CONSTRUCTION PHASE (unidade flappy-kiro)
-- [ ] Functional Design - EXECUTE (artefatos gerados; aguardando aprovação)
+- [x] Functional Design - EXECUTE (aprovado em 2026-12-10T12:50:00Z)
 - [ ] NFR Requirements - SKIP
 - [ ] NFR Design - SKIP
 - [ ] Infrastructure Design - SKIP
@@ -58,8 +58,10 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Functional Design, aguardando aprovação dos artefatos em aidlc-docs/construction/flappy-kiro/functional-design/
-- **Next Stage**: Code Generation (Parte 1: plano com checkboxes)
-- **Status**: Aguardando aprovação do Functional Design
+- **Current Stage**: Code Generation, Parte 1: plano criado, aguardando aprovação (aidlc-docs/construction/plans/flappy-kiro-code-generation-plan.md)
+- **Next Stage**: Code Generation (Parte 2: geração dos 14 passos)
+- **Status**: Aguardando aprovação do plano de Code Generation
+
+
 
 
