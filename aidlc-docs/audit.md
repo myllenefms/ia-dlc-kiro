@@ -201,3 +201,21 @@
 **Context**: CONSTRUCTION - Build and Test, Step 9-10.
 
 ---
+
+## Working Backwards Session - New Feature (pre-session)
+**Timestamp**: 2026-12-11T09:47:38Z
+**User Input (pedido original)**: "/working-backwards quero uma nova feature no projeto. que alguns obstaculos aleatorios se movimentem para cima e para baixo"
+**Decisões do usuário durante a sessão**: formato PRF; tédio depois de 15 pontos (observação, sem medição); nada além da velocidade crescente foi testado; North Star com duas métricas (jogadas por dia de 5 para 10, e partidas por dia que chegam a 20 pontos, meta TBD), entrega em 11/12/2026, avaliação até 18/12/2026; feature inclui contador de jogadas por dia mostrado na tela (opção C); só a ideia de obstáculos móveis por enquanto; sem métrica de justiça da derrota; lista "não muda" aprovada; escopo, riscos e papéis (Myllene em todos) aprovados.
+**AI Response**: Documento PRF criado em ision-obstaculos-moveis.md (o ision.md original do jogo não foi alterado). Pendente: revisão e aprovação do usuário.
+**Context**: Sessão Working Backwards, antes de um novo ciclo AI-DLC (brownfield). O ciclo anterior ainda tem o Build and Test aguardando aprovação.
+
+---
+
+## Working Backwards Session - PRF Approval
+**Timestamp**: 2026-12-11T09:50:05Z
+**AI Prompt**: Revisão do PRF ision-obstaculos-moveis.md (4 perguntas de revisão do facilitador).
+**User Response**: "aprovado"
+**Status**: Approved. Documento marcado como Approved. Nenhum ciclo AI-DLC foi iniciado ainda: o usuário precisa pedir o início do workflow com este documento.
+**Pendência do ciclo anterior**: o Build and Test do jogo atual continua aguardando aprovação no aidlc-state.md.
+
+---
