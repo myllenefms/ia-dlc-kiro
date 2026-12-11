@@ -80,7 +80,7 @@
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-11T10:06:31Z
 - **Unidade de trabalho**: obstaculos-moveis (artefatos de Construction em idlc-docs/construction/obstaculos-moveis/)
-- **Current Stage**: CONSTRUCTION - Code Generation, Parte 1 (plano em elaboração)
+- **Current Stage**: CONSTRUCTION - Build and Test concluído, aguardando aprovação
 - **Referência técnica obrigatória**: 	ech-env.md (inalterado)
 
 ## Decisão sobre o ciclo 1
@@ -117,8 +117,8 @@
 
 ## Current Status (ciclo 2)
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Code Generation, Parte 1: plano com checkboxes
-- **Next Stage**: Code Generation, Parte 1 (plano com checkboxes)
+- **Current Stage**: Build and Test concluído (decisão pendente: MOVE_TRIGGER_SCORE no workspace está em 2, aprovado era 15)
+- **Next Stage**: Operations (placeholder), depois da decisão do gatilho
 
 
 

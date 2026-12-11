@@ -5,10 +5,11 @@
 // update() returns { state, events }; events tell main.js what to play or save.
 import {
   GHOST_X, GHOST_START_Y, HITBOX_WIDTH, HITBOX_HEIGHT, PLAYFIELD_HEIGHT, MAX_DT, RESTART_LOCK,
+  MOVE_TRIGGER_SCORE,
 } from './config.js';
 import { stepGhost, intersects } from './physics.js';
 import {
-  scrollWalls, spawnWalls, removeOffscreen, wallRects, markScored,
+  scrollWalls, spawnWalls, removeOffscreen, wallRects, markScored, decideMotion, advanceMotion,
 } from './walls.js';
 import { scrollSpeed } from './difficulty.js';
 
@@ -71,7 +72,10 @@ function updatePlaying(state, dt, flap, rng) {
   const events = [];
 
   let walls = scrollWalls(state.walls, scrollSpeed(state.score) * dt);
-  walls = removeOffscreen(spawnWalls(walls, rng));
+  walls = spawnWalls(walls, rng);
+  // From MOVE_TRIGGER_SCORE on (score at the start of the frame), some pairs move their gap.
+  if (state.score >= MOVE_TRIGGER_SCORE) walls = advanceMotion(decideMotion(walls, rng), dt);
+  walls = removeOffscreen(walls);
 
   const ghost = stepGhost(state.ghost, dt, flap);
   if (flap) events.push('flap');

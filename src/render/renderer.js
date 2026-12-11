@@ -12,7 +12,7 @@ export function createRenderer(ctx, { ghostImage }) {
   let cloudOffset = 0; // visual-only state
 
   return {
-    render(state, { dt, soundOn }) {
+    render(state, { dt, soundOn, dayCounts }) {
       if (state.phase === 'playing') {
         cloudOffset = (cloudOffset + CLOUD_SPEED * dt) % PLAYFIELD_WIDTH;
       }
@@ -22,7 +22,7 @@ export function createRenderer(ctx, { ghostImage }) {
       drawWalls(ctx, state.walls);
       if (!onStartScreen) drawGhost(ctx, state.ghost, ghostImage);
       drawHud(ctx, state, soundOn);
-      drawOverlay(ctx, state);
+      drawOverlay(ctx, state, dayCounts);
       // On the start screen the panel would cover Ghosty, so he is drawn on top of it.
       if (onStartScreen) drawGhost(ctx, state.ghost, ghostImage);
     },

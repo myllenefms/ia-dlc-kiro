@@ -1,7 +1,8 @@
 // Wall lifecycle: scrolling, spawning, removal, collision rectangles and scoring.
 // Pure functions: every function returns new objects and never mutates its input.
 import {
-  PLAYFIELD_WIDTH, PLAYFIELD_HEIGHT, WALL_SPACING, FIRST_WALL_X, WALL_CONFIG,
+  PLAYFIELD_WIDTH, PLAYFIELD_HEIGHT, WALL_SPACING, FIRST_WALL_X, WALL_CONFIG, GAP_SIZE,
+  MOVE_CHANCE, MOVE_AMPLITUDE, MOVE_PERIOD, GAP_TOP_MIN, GAP_TOP_MAX, GAP_SNAP,
 } from './config.js';
 import { createWallPair } from './physics.js';
 
@@ -47,4 +48,43 @@ export function markScored(walls, hitboxLeft) {
     return wall;
   });
   return { walls: result, gained };
+}
+
+/** Decides, once per pair, whether it becomes a moving pair. Pairs that were already
+ *  decided or already passed are left alone. Uses one rng() per pair, plus one more
+ *  for each pair that turns out to move (to pick the first direction), left to right. */
+export function decideMotion(walls, rng) {
+  return walls.map((wall) => {
+    if (wall.decided || wall.scored) return wall;
+    if (!(rng() < MOVE_CHANCE)) return { ...wall, decided: true, moving: false };
+    const dir = rng() < 0.5 ? 1 : -1; // 1 = moves down first, -1 = moves up first
+    return {
+      ...wall, decided: true, moving: true, baseTop: wall.gapTop, dir, moveT: 0,
+    };
+  });
+}
+
+/** Vertical offset (px) of the gap for a moving pair: a sine wave around baseTop.
+ *  The amplitude shrinks on the side that has less than MOVE_AMPLITUDE of room, so
+ *  gapTop never leaves [GAP_TOP_MIN, GAP_TOP_MAX]. moveT is in seconds. */
+export function gapOffset(baseTop, dir, moveT) {
+  const s = Math.sin((2 * Math.PI * moveT) / MOVE_PERIOD);
+  const roomDir = dir === 1 ? GAP_TOP_MAX - baseTop : baseTop - GAP_TOP_MIN;
+  const roomOpposite = dir === 1 ? baseTop - GAP_TOP_MIN : GAP_TOP_MAX - baseTop;
+  const amplitude = Math.min(MOVE_AMPLITUDE, Math.max(0, s >= 0 ? roomDir : roomOpposite));
+  return dir * s * amplitude;
+}
+
+/** Advances the motion clock of every moving pair by dt seconds and recomputes its gap.
+ *  gapTop is a multiple of 1/GAP_SNAP px, so gapBottom - gapTop is exactly GAP_SIZE. */
+export function advanceMotion(walls, dt) {
+  return walls.map((wall) => {
+    if (!wall.moving) return wall;
+    const moveT = (wall.moveT + dt) % MOVE_PERIOD;
+    const snapped = Math.round((wall.baseTop + gapOffset(wall.baseTop, wall.dir, moveT)) * GAP_SNAP) / GAP_SNAP;
+    const gapTop = Math.min(GAP_TOP_MAX, Math.max(GAP_TOP_MIN, snapped));
+    return {
+      ...wall, moveT, gapTop, gapBottom: gapTop + GAP_SIZE,
+    };
+  });
 }

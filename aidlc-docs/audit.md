@@ -353,3 +353,86 @@
 **AI Prompt**: "Aprova o plano de Code Generation (12 passos)?" Opções: Request Changes ou Approve & Continue (geração). Referência: aidlc-docs/construction/plans/obstaculos-moveis-code-generation-plan.md
 
 ---
+
+## CICLO 2 - Code Generation - Plan Approval
+**Timestamp**: 2026-12-11T10:54:12Z
+**AI Prompt**: "Aprova o plano de Code Generation (12 passos)?"
+**User Response**: "aprovado"
+**Status**: Approved
+**Context**: CONSTRUCTION (ciclo 2) - Code Generation, Part 1 concluída. Iniciando Part 2 (geração dos 12 passos).
+
+---
+
+## CICLO 2 - Code Generation - Part A complete (steps 1-5)
+**Timestamp**: 2026-12-11T11:01:07Z
+**AI Response**: Parte A (obstáculos móveis) gerada e verificada. Modificados: src/game/config.js (7 constantes), src/game/walls.js (decideMotion, gapOffset, dvanceMotion), src/game/game.js (updatePlaying: sorteio e avanço entre a geração e a remoção, usando o score do início do quadro). Criados: 	ests/motion.test.js (24), 	ests/game-motion.test.js (15), 	ests/viability.test.js (3), 	ests/purity.test.js (1). Resultado: 113 testes passando (70 antigos sem edição + 43 novos), cobertura de src/game/ de 99,30% a 100% (game.js, linha 140, ramo default). git diff -- tests não mostra nenhum teste antigo alterado (NFR-20).
+**Falha encontrada e corrigida durante a geração**: um teste novo comparava gapOffset(200, -1, 0) com 0 por ssert.equal e recebia -0 (Object.is). O código estava correto (-0 e 0 são a mesma posição); o teste foi ajustado para comparar o valor com tolerância. Também corrigi, antes de rodar, um cenário de teste que dispararia geração de par e consumiria o ng indevidamente.
+**Context**: CONSTRUCTION (ciclo 2) - Code Generation, Part 2, Steps 1-5. Ponto de corte do FR-45 atingido: a parte A é completa sozinha. Seguindo para a parte B conforme o plano aprovado.
+
+---
+
+## CICLO 2 - Code Generation - Part B complete (steps 6-8)
+**Timestamp**: 2026-12-11T11:02:43Z
+**AI Response**: Parte B (lógica dos contadores) gerada e verificada. Modificado: src/game/config.js (STATS_REACH_SCORE, STATS_KEEP_DAYS, MAX_STORED_COUNT, STATS_KEY). Criados: src/game/stats.js (isValidDate, parseStats, ecordMatch, statsForDay, serializeStats) e 	ests/stats.test.js (23 testes). Resultado: 136 testes passando (70 antigos + 43 da parte A + 23 da parte B), cobertura de src/game/: stats.js 100%, walls.js 100%, game.js 99,30%.
+**Context**: CONSTRUCTION (ciclo 2) - Code Generation, Part 2, Steps 6-8.
+
+---
+
+## CICLO 2 - Code Generation - Part C and D complete (steps 9-12)
+**Timestamp**: 2026-12-11T11:07:54Z
+**AI Response**: 12 de 12 passos do plano executados e marcados (abertos: 0). Parte C: src/render/hud.js (drawOverlay com dayCounts opcional e drawStack), src/render/renderer.js (repassa dayCounts) e src/main.js (	odayLocal, leitura e soma de lappyKiro.dailyStats, dayCounts por quadro). Parte D: README atualizado e idlc-docs/construction/obstaculos-moveis/code/code-summary.md criado.
+**Verificações**: node --test 136/136 (70 antigos sem edição, git diff -- tests vazio, + 66 novos); cobertura de src/game/: 100% em 6 arquivos e 99,30% em game.js; node --check sem erros; teste de fumaça descartável das telas 46/46; sem setInterval, URL externa, 0.0.0.0, Math.random ou Date em src/game/, nem imports para fora de src/game/ (dois alertas do meu primeiro filtro eram falsos positivos, confirmados com busca sensível a maiúsculas); servidor real em 127.0.0.1:8080 com 200 nos arquivos novos e 404 em .git e aidlc-docs; nenhum servidor rodando ao final.
+**Falhas encontradas e corrigidas**: teste novo comparava -0 com 0 (teste corrigido, código certo); cenário de teste meu que consumiria o rng sem querer (corrigido antes de rodar); ouvindo depois: 1 ao encerrar o servidor, resolvido encerrando o processo restante.
+**Não verificado**: tudo que depende do navegador (movimento na tela, painéis reais, contadores ao longo de várias partidas e após recarregar, virada de dia, duas abas, localStorage bloqueado, console, FPS, justiça percebida). Fica para o Build and Test. O 
+pm continua ausente no shell.
+**Context**: CONSTRUCTION (ciclo 2) - Code Generation, Part 2, Steps 9-12.
+
+---
+
+## CICLO 2 - Code Generation - Approval Prompt
+**Timestamp**: 2026-12-11T11:07:54Z
+**AI Prompt**: Opções: Request Changes ou Continue to Next Stage (Build and Test). Aguardando resposta.
+
+---
+
+## Pedido extra - Resumo do projeto em HTML
+**Timestamp**: 2026-12-11T11:25:38Z
+**User Input**: "crie um html com o resumo de tudo que foi construído no projeto"
+**AI Response**: Criado idlc-docs/resumo-do-projeto.html (arquivo único, CSS e SVG embutidos, sem JavaScript e sem recurso externo). Números tirados dos arquivos reais (linhas de código e de teste, testes por arquivo, lista de documentos). Verificado no Edge headless: renderização no desktop (cartões, tabelas, diagrama de arquitetura) e no celular. A medição em celular emulado (390 px) achou um defeito real: a página ficava com 497 px de largura por causa de textos longos sem quebra. Corrigido no CSS (overflow-wrap, min-width: 0) e confirmado: 390 px, nenhum elemento fora da borda, tabelas largas rolam dentro do próprio quadro. Não faz parte do plano de código do ciclo 2 nem do aplicativo.
+**Context**: Pedido fora do fluxo de etapas. O estado do ciclo 2 não mudou: Code Generation concluída, aguardando aprovação.
+
+---
+
+## CICLO 2 - Code Generation - Approval
+**Timestamp**: 2026-12-11T11:32:23Z
+**AI Prompt**: Request Changes ou Continue to Next Stage (Build and Test).
+**User Response**: "code generation aprovado"
+**Status**: Approved
+**Context**: CONSTRUCTION (ciclo 2). Próxima etapa: Build and Test.
+
+---
+
+## CICLO 2 - Build and Test Stage
+**Timestamp**: 2026-12-11T12:03:33Z (relógio local, UTC-3; ver nota abaixo)
+**Build Status**: Não se aplica (sem etapa de build)
+**Test Status**: Pass com MOVE_TRIGGER_SCORE = 15 (valor aprovado): npm test 136/136 (Node 26.15.0, npm 11.21.3) e 136/136 no Node 22.23.4; navegador (Edge 158, script descartável sobre uma cópia do projeto) 36/36; 0 erros de console; 60 FPS. Com o arquivo do workspace (MOVE_TRIGGER_SCORE = 2): 135/136, falha em 	ests/game-motion.test.js ("o quadro que marca o 15º ponto ainda não sorteia").
+**Achado**: src/game/config.js foi alterado às 11:12:24, depois da geração (que gravou 15), para MOVE_TRIGGER_SCORE = 2. Não foi alterado por mim. O Build and Test não modificou o arquivo; decisão do usuário pendente (voltar para 15 ou manter outro valor e atualizar FR-26, PRF e o teste).
+**Erros meus corrigidos**: (1) concluí que a falha era diferença Node 22 x Node 26; era a constante, provado reproduzindo nos dois Nodes; (2) falha falsa "paredes congeladas" causada por quadros da tela de fim de jogo anterior no meu registro; (3) descrição de duas aberturas com valores trocados; (4) leituras de arquivo antes de existirem.
+**Files Generated** (aidlc-docs/construction/obstaculos-moveis/build-and-test/):
+- build-instructions.md
+- unit-test-instructions.md
+- integration-test-instructions.md
+- performance-test-instructions.md
+- e2e-test-instructions.md
+- security-test-instructions.md
+- build-and-test-summary.md
+**Nota sobre horários**: os horários gravados neste arquivo com o sufixo Z são do relógio local (UTC-3), e não UTC. Os horários do script de teste do navegador estão em UTC. A ordem das entradas está correta.
+**Observação**: o servidor da porta 8080 (npm start, pid 15532, iniciado às 11:11) é do usuário e não foi tocado. Todos os meus processos de teste (Edge, servidor na porta 8091, scripts) foram encerrados. O script descartável do ciclo 2 ficou em %TEMP%\flappy-e2e\e2e2.mjs, fora do repositório.
+
+---
+
+## CICLO 2 - Build and Test - Approval Prompt
+**Timestamp**: 2026-12-11T12:03:33Z
+**AI Prompt**: "Build and test instructions complete. Ready to proceed to Operations stage?" Opções: Request Changes ou Approve & Continue (Operations, placeholder). Pendente antes: decisão do gatilho.
+
+---

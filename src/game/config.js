@@ -35,6 +35,16 @@ export const SPEED_STEP = 10;
 export const SPEED_STEP_EVERY = 5;
 export const MAX_SPEED = 220;
 
+// Moving obstacles: from MOVE_TRIGGER_SCORE on, some wall pairs move their gap up and down.
+// The gap keeps its size (GAP_SIZE) and gapTop always stays inside [GAP_TOP_MIN, GAP_TOP_MAX].
+export const MOVE_TRIGGER_SCORE = 2;
+export const MOVE_CHANCE = 0.4;                 // chance that a pair becomes a moving pair
+export const MOVE_AMPLITUDE = 90;               // px, for each side of the drawn position
+export const MOVE_PERIOD = 3;                   // s, one full up-and-down cycle
+export const GAP_TOP_MIN = MIN_MARGIN;
+export const GAP_TOP_MAX = PLAYFIELD_HEIGHT - MIN_MARGIN - GAP_SIZE;
+export const GAP_SNAP = 16;                     // gapTop is a multiple of 1/16 px (keeps the gap size exact)
+
 // Timing.
 export const MAX_DT = 0.05;
 export const RESTART_LOCK = 1.0;
@@ -43,3 +53,10 @@ export const RESTART_LOCK = 1.0;
 export const MAX_STORED_SCORE = 999999;
 export const HIGH_SCORE_KEY = 'flappyKiro.highScore';
 export const SOUND_KEY = 'flappyKiro.soundOn';
+
+// Daily counters: plays and matches that reach STATS_REACH_SCORE, kept per local date for
+// STATS_KEEP_DAYS days. Stored by main.js under STATS_KEY; src/game/stats.js only validates and sums.
+export const STATS_REACH_SCORE = 20;
+export const STATS_KEEP_DAYS = 8;
+export const MAX_STORED_COUNT = 99999;
+export const STATS_KEY = 'flappyKiro.dailyStats';

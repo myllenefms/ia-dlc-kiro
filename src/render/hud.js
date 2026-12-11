@@ -1,5 +1,7 @@
 // Score bar below the playfield and the start / game over screens.
-import { PLAYFIELD_WIDTH, PLAYFIELD_HEIGHT, HUD_HEIGHT } from '../game/config.js';
+import {
+  PLAYFIELD_WIDTH, PLAYFIELD_HEIGHT, HUD_HEIGHT, STATS_REACH_SCORE,
+} from '../game/config.js';
 import { canRestart } from '../game/game.js';
 import { roundedRect } from './background.js';
 
@@ -56,10 +58,60 @@ function drawGameOverScreen(ctx, state) {
   }
 }
 
-/** Draws the screen for the current phase. The playing and dying phases have no overlay. */
-export function drawOverlay(ctx, state) {
+// Screens with the daily counters. The panel height is computed from the rows (same margins
+// as the screens above: 45 px on top and 35 px at the bottom) and the panel is centered on the
+// playfield. A row can be hidden and still keep its space, so the panel never changes size.
+function drawStack(ctx, rows, padTop, padBottom) {
+  const total = padTop + rows.slice(1).reduce((sum, row) => sum + row.before, 0) + padBottom;
+  const top = PLAYFIELD_HEIGHT / 2 - total / 2;
+  drawPanel(ctx, top, total);
+  let y = top + padTop;
+  rows.forEach((row, index) => {
+    if (index > 0) y += row.before;
+    if (!row.hidden) line(ctx, row.text, y, row.font, row.color);
+  });
+}
+
+function counterRows(dayCounts) {
+  return [
+    { text: `Jogadas hoje: ${dayCounts.plays}`, font: `16px ${FONT}`, before: 40 },
+    { text: `Chegaram a ${STATS_REACH_SCORE} pontos hoje: ${dayCounts.reached20}`, font: `16px ${FONT}`, before: 25 },
+  ];
+}
+
+function drawStartScreenWithCounters(ctx, dayCounts) {
+  drawStack(ctx, [
+    { text: 'Flappy Kiro', font: `bold 48px ${FONT}`, before: 0 },
+    { text: 'Pressione ESPAÇO para começar', font: `22px ${FONT}`, before: 63 },
+    ...counterRows(dayCounts).map((row, i) => (i === 0 ? { ...row, before: 45 } : row)),
+  ], 52, 35);
+}
+
+function drawGameOverScreenWithCounters(ctx, state, dayCounts) {
+  drawStack(ctx, [
+    { text: 'Fim de jogo', font: `bold 40px ${FONT}`, before: 0 },
+    { text: `Pontos: ${state.score}`, font: `24px ${FONT}`, before: 55 },
+    { text: `Recorde: ${state.highScore}`, font: `24px ${FONT}`, before: 35 },
+    ...(state.newRecord
+      ? [{ text: 'Novo recorde!', font: `bold 22px ${FONT}`, color: '#c0392b', before: 37 }]
+      : []),
+    ...counterRows(dayCounts),
+    {
+      text: 'Pressione ESPAÇO para jogar de novo', font: `20px ${FONT}`, before: 45, hidden: !canRestart(state),
+    },
+  ], 45, 35);
+}
+
+/** Draws the screen for the current phase. The playing and dying phases have no overlay.
+ *  dayCounts is { plays, reached20 } for today. Without it the screens look as before. */
+export function drawOverlay(ctx, state, dayCounts) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  if (state.phase === 'ready') drawStartScreen(ctx);
-  else if (state.phase === 'gameover') drawGameOverScreen(ctx, state);
+  if (state.phase === 'ready') {
+    if (dayCounts && dayCounts.plays > 0) drawStartScreenWithCounters(ctx, dayCounts);
+    else drawStartScreen(ctx);
+  } else if (state.phase === 'gameover') {
+    if (dayCounts) drawGameOverScreenWithCounters(ctx, state, dayCounts);
+    else drawGameOverScreen(ctx, state);
+  }
 }

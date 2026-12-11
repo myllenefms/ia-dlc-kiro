@@ -62,8 +62,18 @@ A lógica em `src/game/` não importa nada de `src/render/`, de `src/audio.js` n
 
 - A abertura entre as paredes tem sempre 160 px, em alturas aleatórias.
 - A velocidade de rolagem começa em 140 px/s e sobe 10 px/s a cada 5 pontos, até 220 px/s.
+- **Obstáculos móveis:** a partir de 15 pontos, cada par de paredes ainda não ultrapassado tem 40% de chance (sorteio com o `rng` injetado) de mover a abertura para cima e para baixo, 90 px para cada lado, num ciclo senoidal de 3 s. A abertura continua com 160 px e nunca sai da área de jogo. Os pares móveis têm a mesma aparência dos outros.
 - Depois da batida, Ghosty cai até o chão e a tela de fim de jogo aparece. O reinício só funciona 1 segundo depois da batida.
 - A física usa o tempo decorrido (`dt`, limitado a 0,05 s), então a velocidade do jogo não depende do FPS.
+
+## Contadores diários
+
+As telas de início e de fim de jogo mostram "Jogadas hoje" (partidas que chegaram ao game over) e "Chegaram a 20 pontos hoje" (partidas que terminaram com 20 pontos ou mais). Na tela inicial eles só aparecem quando já houve uma partida no dia. Na tela de fim de jogo já incluem a partida que acabou. Durante a partida não aparecem.
+
+- Os valores ficam no `localStorage` do navegador, na chave `flappyKiro.dailyStats`, por data local (`AAAA-MM-DD`), e só os 8 dias mais recentes são guardados.
+- Para ler os dias anteriores, abra o console do navegador (F12) e rode: `JSON.parse(localStorage.getItem('flappyKiro.dailyStats'))`.
+- A contagem vale **por navegador**, não por pessoa. Limpar os dados do site apaga o histórico. Uma partida abandonada (recarregar a página no meio) não conta.
+- Os dados lidos do `localStorage` são validados: valores inválidos são descartados sem derrubar o jogo, e as entradas válidas ao lado ficam.
 
 ## Resources
 

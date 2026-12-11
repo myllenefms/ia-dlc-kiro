@@ -1,7 +1,12 @@
 // Bootstrap: canvas, keyboard, game loop and storage. Game rules live in src/game/.
 import { createInitialState, update } from './game/game.js';
 import { parseHighScore, parseSoundSetting } from './game/settings.js';
-import { HIGH_SCORE_KEY, SOUND_KEY, MAX_DT } from './game/config.js';
+import {
+  parseStats, recordMatch, statsForDay, serializeStats,
+} from './game/stats.js';
+import {
+  HIGH_SCORE_KEY, SOUND_KEY, STATS_KEY, MAX_DT,
+} from './game/config.js';
 import { createRenderer } from './render/renderer.js';
 import { createAudio } from './audio.js';
 
@@ -20,6 +25,14 @@ function writeStorage(key, value) {
   } catch {
     // Ignored on purpose: the value then only lives for this session.
   }
+}
+
+// The local date as YYYY-MM-DD. It lives here because src/game/ must not read the clock.
+function todayLocal() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 function showError(message) {
@@ -46,6 +59,7 @@ function start() {
   let soundOn = parseSoundSetting(readStorage(SOUND_KEY));
   audio.setEnabled(soundOn);
   let state = createInitialState(parseHighScore(readStorage(HIGH_SCORE_KEY)));
+  let stats = parseStats(readStorage(STATS_KEY)); // daily counters, validated like any stored text
   let flapPressed = false;
   let lastTime = null;
 
@@ -73,6 +87,11 @@ function start() {
     } else if (name === 'gameOver') {
       audio.play('gameOver');
       writeStorage(HIGH_SCORE_KEY, String(state.highScore));
+      // Read the storage again first, so a second open tab does not erase this tab's count
+      // (or the other way around). If the storage is not available, use the count in memory.
+      const stored = readStorage(STATS_KEY);
+      stats = recordMatch(stored === null ? stats : parseStats(stored), todayLocal(), state.score);
+      writeStorage(STATS_KEY, serializeStats(stats));
     }
   }
 
@@ -87,7 +106,9 @@ function start() {
     state = result.state;
     result.events.forEach(handleEvent);
 
-    renderer.render(state, { dt: Math.min(dt, MAX_DT), soundOn });
+    renderer.render(state, {
+      dt: Math.min(dt, MAX_DT), soundOn, dayCounts: statsForDay(stats, todayLocal()),
+    });
     requestAnimationFrame(frame);
   }
 
