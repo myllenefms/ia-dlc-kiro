@@ -80,7 +80,7 @@
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-11T10:06:31Z
 - **Unidade de trabalho**: obstaculos-moveis (artefatos de Construction em idlc-docs/construction/obstaculos-moveis/)
-- **Current Stage**: INCEPTION - Workflow Planning (plano gerado, aguardando aprovação)
+- **Current Stage**: CONSTRUCTION - Code Generation, Parte 1 (plano em elaboração)
 - **Referência técnica obrigatória**: 	ech-env.md (inalterado)
 
 ## Decisão sobre o ciclo 1
@@ -103,12 +103,12 @@
 - [x] Reverse Engineering (aprovado em 2026-12-11T10:08:20Z)
 - [x] Requirements Analysis (aprovado em 2026-12-11)
 - [x] User Stories (SKIP)
-- [x] Workflow Planning (plano gerado; aguardando aprovação)
+- [x] Workflow Planning (aprovado em 2026-12-11T10:42:06Z)
 - [x] Application Design (SKIP)
 - [x] Units Generation (SKIP)
 
 ### CONSTRUCTION PHASE (unidade obstaculos-moveis)
-- [ ] Functional Design - EXECUTE
+- [ ] Functional Design - EXECUTE (em andamento: plano e perguntas criados)
 - [ ] NFR Requirements - SKIP
 - [ ] NFR Design - SKIP
 - [ ] Infrastructure Design - SKIP
@@ -116,9 +116,9 @@
 - [ ] Build and Test - EXECUTE
 
 ## Current Status (ciclo 2)
-- **Lifecycle Phase**: INCEPTION
-- **Current Stage**: Workflow Planning, aguardando aprovação de aidlc-docs/inception/plans/obstaculos-moveis-execution-plan.md
-- **Next Stage**: Functional Design (CONSTRUCTION, unidade obstaculos-moveis)
+- **Lifecycle Phase**: CONSTRUCTION
+- **Current Stage**: Code Generation, Parte 1: plano com checkboxes
+- **Next Stage**: Code Generation, Parte 1 (plano com checkboxes)
 
 
 

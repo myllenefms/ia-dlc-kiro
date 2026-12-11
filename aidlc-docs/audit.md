@@ -300,3 +300,56 @@
 **AI Prompt**: "Ready to proceed with this plan?" Opções: Request Changes, Add Skipped Stages, Approve & Continue (Functional Design). Aguardando resposta.
 
 ---
+
+## CICLO 2 - Workflow Planning - Approval
+**Timestamp**: 2026-12-11T10:42:06Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "aprovado"
+**Status**: Approved
+
+---
+
+## CICLO 2 - Functional Design - Plan and Questions Created
+**Timestamp**: 2026-12-11T10:42:06Z
+**AI Response**: Criado idlc-docs/construction/plans/obstaculos-moveis-functional-design-plan.md com 8 passos (2 concluídos), 9 decisões técnicas previstas para revisão e 3 perguntas visíveis ao usuário (janela de reação do primeiro par móvel, marca visual dos pares móveis, painel quando o dia não tem partidas). Aguardando respostas.
+**Context**: CONSTRUCTION (ciclo 2) - Functional Design, Steps 1-4 (gate). Extensões desativadas: N/A.
+
+---
+
+## CICLO 2 - Functional Design - Answers Received
+**Timestamp**: 2026-12-11T10:50:26Z
+**User Input**: "RESPONDIDO"
+**User Answers (plano salvo em 2026-12-11T10:42:52)**: Q1=A, Q2=A, Q3=B
+**AI Response**: Respostas válidas, sem contradições. Q1=A: o primeiro par à frente pode ser móvel (janela de 1,04 s). Q2=A: sem marca visual (render/walls.js sem mudança). Q3=B: contadores escondidos na tela inicial enquanto o dia não tem partidas. Artefatos gerados em idlc-docs/construction/obstaculos-moveis/functional-design/: domain-entities.md, business-logic-model.md, business-rules.md (BR-30 a BR-53), frontend-components.md. Passos 3 a 8 do plano marcados (abertos: 0).
+**Verificações feitas no design (protótipos descartáveis sobre o código real, fora do repositório)**: 5,8 milhões de amostras do movimento: gapTop sempre em [40, 400], tamanho sempre 160, continuidade (pico ~188,5 px/s mais arredondamento de 1/16 px). Busca por trajetória passável em 432 situações: primeiro par 10 sem solução tanto com abertura parada quanto com móvel (4 diferentes em cada lado), segundo par 0 sem solução nos dois casos. Dois erros meus no caminho, corrigidos antes de documentar: limite de profundidade da busca baixo demais e fase do segundo par (os dois pares são sorteados no mesmo quadro, moveT começa em 0 nos dois).
+**Context**: CONSTRUCTION (ciclo 2) - Functional Design, Steps 5-6. Extensões desativadas: N/A.
+
+---
+
+## CICLO 2 - Functional Design - Approval Prompt
+**Timestamp**: 2026-12-11T10:50:26Z
+**AI Prompt**: Opções: Request Changes ou Continue to Next Stage (Code Generation).
+
+---
+
+## CICLO 2 - Functional Design - Approval
+**Timestamp**: 2026-12-11T10:51:46Z
+**AI Prompt**: Request Changes ou Continue to Next Stage (Code Generation).
+**User Response**: "aprovado. continue"
+**Status**: Approved
+**Context**: CONSTRUCTION (ciclo 2). Próxima etapa: Code Generation, Parte 1 (plano). Os gates 2 e 3 do plano de execução não foram unificados (o usuário não pediu).
+
+---
+
+## CICLO 2 - Code Generation - Plan Created (Part 1)
+**Timestamp**: 2026-12-11T10:52:29Z
+**AI Response**: Criado idlc-docs/construction/plans/obstaculos-moveis-code-generation-plan.md com 12 passos em 4 partes: A obstáculos móveis (passos 1-5, com ponto de corte no 5), B contadores (6-8), C telas e armazenamento (9-10), D verificação e documentação (11-12). Código modificado no lugar, novos arquivos só para stats.js e 5 arquivos de teste. Os 70 testes atuais não são editados (NFR-20). Sem histórias de usuário (rastreabilidade por FR, NFR e BR). Extensões desativadas: N/A.
+**Context**: CONSTRUCTION (ciclo 2) - Code Generation, Part 1, Steps 1-5
+
+---
+
+## CICLO 2 - Code Generation - Approval Prompt
+**Timestamp**: 2026-12-11T10:52:29Z
+**AI Prompt**: "Aprova o plano de Code Generation (12 passos)?" Opções: Request Changes ou Approve & Continue (geração). Referência: aidlc-docs/construction/plans/obstaculos-moveis-code-generation-plan.md
+
+---
