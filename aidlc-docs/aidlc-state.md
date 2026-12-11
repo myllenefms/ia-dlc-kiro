@@ -70,3 +70,55 @@
 
 
 
+
+---
+
+# CICLO 2: obstaculos-moveis (brownfield)
+
+## Project Information (ciclo 2)
+- **Escopo**: ision-obstaculos-moveis.md (PRF aprovado em 2026-12-10)
+- **Project Type**: Brownfield
+- **Start Date**: 2026-12-11T10:06:31Z
+- **Unidade de trabalho**: obstaculos-moveis (artefatos de Construction em idlc-docs/construction/obstaculos-moveis/)
+- **Current Stage**: INCEPTION - Workflow Planning (plano gerado, aguardando aprovação)
+- **Referência técnica obrigatória**: 	ech-env.md (inalterado)
+
+## Decisão sobre o ciclo 1
+- O Build and Test do ciclo 1 ficou **pendente de aprovação** por decisão do usuário (opção C em 2026-12-11), junto com o roteiro manual idlc-docs/construction/build-and-test/e2e-test-instructions.md.
+
+## Extension Configuration (herdada do ciclo 1, a reconfirmar nas perguntas de requisitos)
+| Extension | Enabled | Decided At |
+|---|---|---|
+| Security Baseline | No | Ciclo 2 - Requirements Analysis (reconfirmado) |
+| Resiliency Baseline | No | Ciclo 2 - Requirements Analysis (reconfirmado) |
+| Property-Based Testing | No | Ciclo 2 - Requirements Analysis (reconfirmado) |
+
+## Reverse Engineering Status
+- [x] Reverse Engineering - Completed on 2026-12-11T10:06:31Z
+- **Artifacts Location**: aidlc-docs/inception/reverse-engineering/
+
+## Stage Progress (ciclo 2)
+### INCEPTION PHASE
+- [x] Workspace Detection (brownfield)
+- [x] Reverse Engineering (aprovado em 2026-12-11T10:08:20Z)
+- [x] Requirements Analysis (aprovado em 2026-12-11)
+- [x] User Stories (SKIP)
+- [x] Workflow Planning (plano gerado; aguardando aprovação)
+- [x] Application Design (SKIP)
+- [x] Units Generation (SKIP)
+
+### CONSTRUCTION PHASE (unidade obstaculos-moveis)
+- [ ] Functional Design - EXECUTE
+- [ ] NFR Requirements - SKIP
+- [ ] NFR Design - SKIP
+- [ ] Infrastructure Design - SKIP
+- [ ] Code Generation - EXECUTE
+- [ ] Build and Test - EXECUTE
+
+## Current Status (ciclo 2)
+- **Lifecycle Phase**: INCEPTION
+- **Current Stage**: Workflow Planning, aguardando aprovação de aidlc-docs/inception/plans/obstaculos-moveis-execution-plan.md
+- **Next Stage**: Functional Design (CONSTRUCTION, unidade obstaculos-moveis)
+
+
+

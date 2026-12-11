@@ -219,3 +219,84 @@
 **Pendência do ciclo anterior**: o Build and Test do jogo atual continua aguardando aprovação no aidlc-state.md.
 
 ---
+
+## Pre-cycle decision - Option B (manual checklist first)
+**Timestamp**: 2026-12-11T10:02:01Z
+**AI Prompt**: Opções A (aprovar Build and Test e iniciar o ciclo), B (executar antes o roteiro manual), C (iniciar o ciclo com o Build and Test pendente).
+**User Response**: "B"
+**Status**: Opção B escolhida. O servidor do jogo foi iniciado em segundo plano em http://127.0.0.1:8080 para o usuário executar idlc-docs/construction/build-and-test/e2e-test-instructions.md (seção 2). O ciclo AI-DLC da feature só começa depois do resultado do roteiro e da aprovação do Build and Test.
+**Observação**: a data do sistema agora é 2026-12-11, que é a data de entrega declarada no PRF.
+
+---
+
+## CICLO 2 - Workspace Detection and Reverse Engineering
+**Timestamp**: 2026-12-11T10:06:31Z
+**User Input**: "deixe como pendente e siga para o fluxo aidlc do novo escopo do arquivo #[[file:c:\workshop\flappy-kiro\vision-obstaculos-moveis.md]]"
+**AI Response**: Opção C registrada: Build and Test do ciclo 1 e o roteiro manual ficam pendentes. Servidor de segundo plano encerrado (2 processos node serve.mjs, 8080 livre). Workspace Detection: brownfield (22 arquivos de código, aidlc-state.md existente do ciclo 1, nenhum artefato de reverse engineering). Reverse Engineering executado e salvo em idlc-docs/inception/reverse-engineering/ (8 documentos + timestamp). Estado: nova seção "CICLO 2" adicionada ao aidlc-state.md sem alterar o ciclo 1. Os artefatos do ciclo 2 usam o nome de unidade obstaculos-moveis para não sobrescrever os do ciclo 1.
+**Context**: INCEPTION - Reverse Engineering (ciclo 2). Welcome message não repetida (já exibida no início da sessão).
+
+---
+
+## CICLO 2 - Reverse Engineering Approval Prompt
+**Timestamp**: 2026-12-11T10:06:31Z
+**AI Prompt**: Opções: Request Changes ou Approve & Continue (Requirements Analysis). Aguardando resposta.
+
+---
+
+## CICLO 2 - Reverse Engineering Approval
+**Timestamp**: 2026-12-11T10:08:20Z
+**AI Prompt**: Request Changes ou Approve & Continue (Requirements Analysis).
+**User Response**: "aprovado"
+**Status**: Approved
+**Context**: INCEPTION (ciclo 2) - Reverse Engineering concluído. Próxima etapa: Requirements Analysis (profundidade Standard, com base no PRF aprovado).
+
+---
+
+## CICLO 2 - Requirements Analysis - Questions Created
+**Timestamp**: 2026-12-11T10:08:38Z
+**AI Response**: Criado idlc-docs/inception/requirements/obstaculos-moveis-requirement-verification-questions.md com 7 perguntas funcionais (fração de pares móveis, início do movimento, intensidade, forma do movimento, posição dos contadores, retenção do histórico, ordem de entrega se o prazo apertar) e 3 perguntas de reconfirmação das extensões herdadas do ciclo 1. Decisões já tomadas com base no PRF estão listadas no fim do arquivo. Aguardando respostas.
+**Context**: INCEPTION (ciclo 2) - Requirements Analysis, Step 6 (gate). Profundidade: Standard.
+
+---
+
+## CICLO 2 - Requirements Analysis - Answers Received
+**Timestamp**: 2026-12-11T10:16:12Z
+**User Input**: "respondi o arquivo. continue pra proxima etapa"
+**User Answers (lidas de obstaculos-moveis-requirement-verification-questions.md, salvo em 2026-12-11T10:13:58)**: Q1=B, Q2=B, Q3=B, Q4=A, Q5=C, Q6=C, Q7=B, Security=A (No), Resiliency=A (No), Property-Based Testing=A (No)
+**AI Response**: 10 de 10 respondidas, letras válidas, sem contradições. Gerado idlc-docs/inception/requirements/obstaculos-moveis-requirements.md (FR-26 a FR-45, NFR-13 a NFR-20). Consequências registradas: (1) Q7=B deixa o baseline de 5 jogadas por dia como estimativa; (2) Q2=B com Q3=B dá cerca de 1,1 s de janela de reação ao primeiro par móvel, ponto sensível enviado ao Functional Design. Extensões desativadas: N/A.
+**Context**: INCEPTION (ciclo 2) - Requirements Analysis, Steps 6-8. User Stories proposta como ignorada.
+
+---
+
+## CICLO 2 - Requirements Analysis - Approval Prompt
+**Timestamp**: 2026-12-11T10:16:12Z
+**AI Prompt**: Opções: Request Changes, Add User Stories, Approve & Continue (Workflow Planning). Aguardando resposta.
+
+---
+
+## CICLO 2 - Correction Note (números)
+**Timestamp**: 2026-12-11T10:17:56Z
+**Note**: A entrada "Requirements Analysis - Answers Received" cita "cerca de 1,1 s" de janela de reação. Os números corretos, calculados com o código real (scrollSpeed(15) = 170 px/s): primeiro par móvel a 176 px, chega em 1,04 s, abertura deslocada cerca de 74 px. A velocidade aos 15 pontos é 170 px/s e não 160 px/s. O erro dos 160 px/s também estava no PRF aprovado (ision-obstaculos-moveis.md, Problem statement). Ambos os documentos foram corrigidos e o PRF recebeu uma nota de correção.
+
+---
+
+## CICLO 2 - Requirements Analysis - Approval
+**Timestamp**: 2026-12-11T10:19:34Z
+**AI Prompt**: Request Changes, Add User Stories ou Approve & Continue (Workflow Planning).
+**User Response**: "aprovado"
+**Status**: Approved. User Stories não incluída.
+
+---
+
+## CICLO 2 - Workflow Planning - Plan Created
+**Timestamp**: 2026-12-11T10:19:34Z
+**AI Response**: Criado idlc-docs/inception/plans/obstaculos-moveis-execution-plan.md. EXECUTE: Functional Design, Code Generation, Build and Test. SKIP: User Stories, Application Design, Units Generation, NFR Requirements, NFR Design, Infrastructure Design. Unidade única obstaculos-moveis, com duas partes independentes ordenadas no plano de código (A obstáculos móveis, B contadores) e ponto de corte pelo FR-45. Risco médio. Diagrama Mermaid com IDs alfanuméricos e rótulos entre aspas, com alternativa em texto. Extensões desativadas: N/A. Adaptação ao prazo: Functional Design só pergunta o que o usuário vê, e lista as decisões técnicas para revisão.
+**Context**: INCEPTION (ciclo 2) - Workflow Planning, Steps 1-8
+
+---
+
+## CICLO 2 - Workflow Planning - Approval Prompt
+**Timestamp**: 2026-12-11T10:19:34Z
+**AI Prompt**: "Ready to proceed with this plan?" Opções: Request Changes, Add Skipped Stages, Approve & Continue (Functional Design). Aguardando resposta.
+
+---

@@ -14,9 +14,11 @@ O Flappy Kiro é um jogo arcade 2D de navegador, já construído e testado (70 t
 
 ### Problem statement
 
-Hoje, jogadores casuais do Flappy Kiro têm que jogar um cenário que quase não muda depois de cerca de 15 pontos, e a partida fica enfadonha. Entre um par de paredes e outro só muda a altura da abertura, e a velocidade sobe pouco (160 px/s aos 15 pontos, contra 140 px/s no início). Esses jogadores precisam de um jeito de continuar sendo desafiados e surpreendidos depois dos 15 pontos, sem perder a simplicidade de jogar só com a barra de espaço.
+Hoje, jogadores casuais do Flappy Kiro têm que jogar um cenário que quase não muda depois de cerca de 15 pontos, e a partida fica enfadonha. Entre um par de paredes e outro só muda a altura da abertura, e a velocidade sobe pouco (170 px/s aos 15 pontos, contra 140 px/s no início). Esses jogadores precisam de um jeito de continuar sendo desafiados e surpreendidos depois dos 15 pontos, sem perder a simplicidade de jogar só com a barra de espaço.
 
 Segunda parte do problema: quem avalia o jogo não consegue saber quanto ele é jogado. Não há contagem de partidas, e o número atual (5 jogadas por dia) é uma estimativa, não uma medição.
+
+**Correção de 2026-12-11:** a velocidade aos 15 pontos é 170 px/s (140 + 3 degraus de 10 px/s) e não 160 px/s, como constava na versão aprovada. A conclusão não muda: a velocidade sobe pouco, de 140 para 170 px/s até os 15 pontos.
 
 Origem da afirmação: o tédio depois de 15 pontos é uma observação de quem pediu a feature, sem medição. O que o jogador faz nessa hora e o número 15 não foram medidos.
 
@@ -128,4 +130,5 @@ Lacuna declarada: nenhum critério mede se a derrota parece evitável, que é a 
 | Tech lead | Myllene | Application and NFR design |
 | Security | Myllene | Extension opt-ins, gates |
 | QA lead | Myllene | Build and test instructions |
+
 
